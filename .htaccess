@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# 1. Uzantısız gelen isteği .php dosyasına yönlendirir
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# 2. (Opsiyonel) .php uzantısı ile gelen isteği uzantısız haline yönlendirir (Yönlendirme Döngüsü Oluşturmaz)
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(.*?)\.php[\s?] [NC]
+RewriteRule ^(.*)\.php$ /$1 [L,R=301]
